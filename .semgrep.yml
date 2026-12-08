@@ -1,0 +1,23 @@
+rules:
+  - id: no-inner-html-unsanitized
+    pattern: $EL.innerHTML = $X
+    message: "innerHTML sem sanitização — risco de XSS. Use textContent ou sanitize."
+    languages: [javascript, typescript]
+    severity: ERROR
+    paths:
+      exclude:
+        - "**/*.test.ts"
+
+  - id: no-document-write
+    pattern: document.write($X)
+    message: "document.write() com input dinâmico — XSS. Use DOM API."
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  - id: no-eval
+    pattern-either:
+      - pattern: eval($X)
+      - pattern: new Function($X)
+    message: "eval/Function com input dinâmico — code injection."
+    languages: [javascript, typescript]
+    severity: ERROR
